@@ -276,30 +276,6 @@
       overflow-wrap: anywhere;
     }
 
-    .contact-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      margin-left: auto;
-      color: var(--text-muted);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .contact-action svg {
-      width: 0.8rem;
-      height: 0.8rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-    }
-
-    .contact-copy.is-copied .contact-action {
-      color: #059669;
-    }
-
     .social-links {
       display: flex;
       flex-wrap: wrap;
@@ -417,6 +393,23 @@
       font-size: 0.95rem;
       color: var(--text-primary);
       margin-bottom: 0.3rem;
+    }
+
+    .portfolio-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0.6rem 0 0;
+    }
+
+    .portfolio-note a {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .portfolio-note a:hover {
+      color: var(--accent);
     }
 
     .summary .highlight {
@@ -984,14 +977,10 @@
             </a>
           </div>` : ''}
           <div class="contact-item" style="--contact-color: #0ea5e9;">
-            <button class="contact-link contact-copy" id="copyWebsite" type="button" data-copy="${contact.website}" aria-label="Copy website URL">
+            <a class="contact-link" href="${contact.website}" target="_blank" rel="noreferrer">
               <span class="contact-icon">${contactIcons.website}</span>
-              <span class="contact-label">Website</span>
-              <span class="contact-action" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>
-                <span class="copy-status">Copy</span>
-              </span>
-            </button>
+              <span class="contact-label">Portfolio</span>
+            </a>
           </div>
           <div class="contact-item" style="--contact-color: #3775a9;">
             <a class="contact-link" href="${contact.pypi}" target="_blank" rel="noreferrer">
@@ -1025,41 +1014,6 @@
         `;
 
         // ── Main content ──
-        const copyWebsite = document.getElementById('copyWebsite');
-        copyWebsite?.addEventListener('click', async () => {
-          const copyStatus = copyWebsite.querySelector('.copy-status');
-
-          try {
-            if (navigator.clipboard?.writeText) {
-              await navigator.clipboard.writeText(copyWebsite.dataset.copy);
-            } else {
-              const textarea = document.createElement('textarea');
-              textarea.value = copyWebsite.dataset.copy;
-              textarea.style.position = 'fixed';
-              textarea.style.opacity = '0';
-              document.body.appendChild(textarea);
-              textarea.select();
-              const copied = document.execCommand('copy');
-              textarea.remove();
-              if (!copied) throw new Error('Copy failed');
-            }
-
-            copyWebsite.classList.add('is-copied');
-            copyStatus.textContent = 'Copied';
-            copyWebsite.setAttribute('aria-label', 'Website URL copied');
-
-            window.setTimeout(() => {
-              copyWebsite.classList.remove('is-copied');
-              copyStatus.textContent = 'Copy';
-              copyWebsite.setAttribute('aria-label', 'Copy website URL');
-            }, 1800);
-          } catch (error) {
-            copyStatus.textContent = 'Failed';
-            window.setTimeout(() => { copyStatus.textContent = 'Copy'; }, 1800);
-            console.error('Could not copy website URL', error);
-          }
-        });
-
         const main = document.getElementById('mainContent');
 
         const summaryHTML = data.summary.map(p => `<p>${p}</p>`).join('');
@@ -1151,6 +1105,7 @@
         main.innerHTML = `
           <div class="top-tagline"><strong>${data.personal.tagline}</strong></div>
           <section class="summary">${summaryHTML}</section>
+          <p class="portfolio-note">This is the short version. See my products, talks, and writing on my <a href="${data.personal.contact.website}" target="_blank" rel="noreferrer">portfolio website</a>.</p>
 
           <h2 class="section-title">Experience</h2>
           ${expHTML}
@@ -1165,6 +1120,7 @@
 
           <h2 class="section-title">Projects &amp; Open Source</h2>
           ${projectsHTML}
+          <p class="portfolio-note">Screenshots, product details, and more on my <a href="${data.personal.contact.website}#work" target="_blank" rel="noreferrer">portfolio&rsquo;s Work section</a>.</p>
 
           <h2 class="section-title">Articles &amp; Blogs</h2>
           ${articlesHTML}
