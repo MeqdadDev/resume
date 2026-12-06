@@ -630,6 +630,28 @@
       transition: background 0.3s, border-color 0.3s;
     }
 
+    .project {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .project .proj-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project .proj-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
     .project .proj-name {
       font-size: 0.95rem;
       font-weight: 650;
@@ -1092,6 +1114,8 @@
 
         const projectsHTML = data.projects.map(p => `
           <div class="project">
+            ${p.logo ? `<img class="proj-logo" src="${p.logo}" alt="${p.name} logo" loading="lazy">` : ''}
+            <div class="proj-body">
             <div class="proj-name"><a href="${p.url}">${p.name}</a></div>
             <div class="proj-links">
               <a href="${p.url}">GitHub</a>
@@ -1100,6 +1124,7 @@
             </div>
             <div class="proj-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
             <div class="proj-desc">${p.description}</div>
+            </div>
           </div>
         `).join('');
 

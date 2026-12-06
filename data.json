@@ -239,6 +239,8 @@
       "name": "Detectors World",
       "url": "https://github.com/MeqdadDev/detectors-world",
       "pypi": "https://pypi.org/project/detectors-world",
+      "docs": "https://meqdaddev.github.io/detectors-world/",
+      "logo": "assets/detectors-world.webp",
       "tags": [
         "Computer Vision",
         "MediaPipe",
@@ -251,6 +253,7 @@
       "url": "https://github.com/MeqdadDev/teachable-machine",
       "pypi": "https://pypi.org/project/teachable-machine/",
       "docs": "https://meqdaddev.github.io/teachable-machine/",
+      "logo": "assets/teachable-machine.webp",
       "tags": [
         "Computer Vision",
         "OpenCV",
@@ -259,21 +262,23 @@
       "description": "A Python package to simplify integrating exported models from Google's Teachable Machine platform into various environments."
     },
     {
-      "name": "PixCraft",
-      "url": "https://github.com/MeqdadDev/PixCraft",
+      "name": "micro:bit cave",
+      "url": "https://github.com/MeqdadDev/microbit-cave",
+      "docs": "https://meqdaddev.github.io/microbit-cave/",
+      "logo": "assets/microbit-cave.svg",
       "tags": [
-        "Image Processing",
-        "Flask",
-        "Computer Vision",
-        "OpenCV"
+        "micro:bit",
+        "MicroPython",
+        "Hands-on Learning"
       ],
-      "description": "A powerful image processing and computer vision application that allows users to explore and manipulate digital images with an intuitive interface."
+      "description": "A collection of hands-on micro:bit and MicroPython projects tested on real hardware. Explore built-in features, connect sensors and modules, and follow practical examples with wiring tables and helper libraries."
     },
     {
       "name": "Teachable Machine Lite",
       "url": "https://github.com/MeqdadDev/teachable-machine-lite",
       "pypi": "https://pypi.org/project/teachable-machine-lite/",
       "docs": "https://meqdaddev.github.io/teachable-machine-lite/",
+      "logo": "assets/teachable-machine-lite.webp",
       "tags": [
         "Computer Vision",
         "OpenCV",
